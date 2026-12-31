@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Panugaling Family 2027</title>
+<title>Panugaling Family | Welcome 2027</title>
 
 <style>
 * {
@@ -14,8 +14,8 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #000;
+    font-family: 'Arial', sans-serif;
+    background: #050014;
     color: white;
     overflow: hidden;
 }
@@ -25,16 +25,14 @@ body {
 .background {
     position: fixed;
     inset: 0;
-    background: #000;
+    background: #08001b;
     overflow: hidden;
-    z-index: -2;
+    z-index: -3;
 }
 
 #memoryTrack {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
     overflow: hidden;
 }
 
@@ -44,11 +42,10 @@ body {
     width: 100%;
     height: 100%;
     background-size: cover;
-    background-position: center center;
+    background-position: center;
     background-repeat: no-repeat;
     transform: translateY(100%);
     transition: transform 3s linear;
-    will-change: transform;
 }
 
 .memory-slide.active {
@@ -64,16 +61,110 @@ body {
 .overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.55);
-    z-index: -1;
+    background:
+        radial-gradient(circle at center, rgba(32,0,65,.25), rgba(0,0,0,.75));
+    z-index: -2;
+}
+
+/* FIREWORK CANVAS */
+
+#fireworksCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* CONFETTI */
+
+#confettiContainer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.confetti {
+    position: absolute;
+    top: -20px;
+    width: 9px;
+    height: 15px;
+    opacity: .9;
+    animation: confettiFall linear infinite;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+    }
+    100% {
+        transform: translateY(110vh) rotate(900deg);
+    }
+}
+
+/* BALLOONS */
+
+#balloonContainer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.balloon {
+    position: absolute;
+    bottom: -160px;
+    width: 55px;
+    height: 70px;
+    border-radius: 50% 50% 45% 45%;
+    opacity: .85;
+    animation: balloonFloat linear infinite;
+    box-shadow: inset -8px -8px 15px rgba(0,0,0,.2);
+}
+
+.balloon::before {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 22px;
+    width: 10px;
+    height: 10px;
+    background: inherit;
+    transform: rotate(45deg);
+}
+
+.balloon::after {
+    content: "";
+    position: absolute;
+    top: 70px;
+    left: 27px;
+    height: 100px;
+    border-left: 1px solid rgba(255,255,255,.5);
+}
+
+@keyframes balloonFloat {
+    0% {
+        transform: translateY(0) translateX(0) rotate(-8deg);
+    }
+    50% {
+        transform: translateY(-60vh) translateX(30px) rotate(8deg);
+    }
+    100% {
+        transform: translateY(-130vh) translateX(-20px) rotate(-8deg);
+    }
 }
 
 /* MAIN CONTENT */
 
 .container {
     position: relative;
+    z-index: 4;
     width: 100%;
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -82,16 +173,69 @@ body {
     padding: 20px;
 }
 
-h1 {
-    font-size: clamp(35px, 7vw, 75px);
+.top-label {
+    color: #ffd700;
+    font-size: clamp(13px, 2vw, 20px);
+    letter-spacing: 7px;
+    font-weight: bold;
     margin-bottom: 15px;
-    text-shadow: 2px 2px 10px black;
+    text-shadow: 0 0 15px #ffb700;
+}
+
+h1 {
+    font-size: clamp(35px, 7vw, 85px);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    background: linear-gradient(
+        90deg,
+        #fff2a8,
+        #ffd700,
+        #fff,
+        #ffb700,
+        #fff2a8
+    );
+    background-size: 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: goldShine 5s linear infinite;
+    filter: drop-shadow(0 0 12px rgba(255,215,0,.5));
+}
+
+@keyframes goldShine {
+    0% { background-position: 0%; }
+    100% { background-position: 300%; }
 }
 
 #caption {
-    font-size: clamp(16px, 3vw, 25px);
+    font-size: clamp(15px, 2.5vw, 23px);
+    max-width: 800px;
+    line-height: 1.6;
     margin-bottom: 35px;
-    text-shadow: 2px 2px 8px black;
+    color: #fff;
+    text-shadow: 0 0 12px #000;
+}
+
+/* 2027 DECORATION */
+
+.year-decoration {
+    font-size: clamp(65px, 14vw, 150px);
+    font-weight: 900;
+    letter-spacing: 8px;
+    line-height: 1;
+    margin-bottom: 25px;
+    background: linear-gradient(
+        180deg,
+        #fff8ce,
+        #ffd700,
+        #ff9800
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 18px rgba(255,215,0,.5));
 }
 
 /* COUNTDOWN */
@@ -104,62 +248,115 @@ h1 {
 }
 
 .time-box {
-    background: rgba(255,255,255,0.15);
-    border: 1px solid rgba(255,255,255,0.4);
-    border-radius: 15px;
+    background: rgba(20,10,50,.65);
+    border: 1px solid rgba(255,215,0,.8);
+    border-radius: 18px;
     padding: 20px;
     min-width: 110px;
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur(12px);
+    box-shadow:
+        0 0 20px rgba(255,215,0,.2),
+        inset 0 0 15px rgba(255,255,255,.05);
 }
 
 .time-box span {
     display: block;
     font-size: clamp(30px, 5vw, 55px);
     font-weight: bold;
+    color: #ffd700;
+    text-shadow: 0 0 15px #ff9800;
 }
 
 .time-box small {
-    font-size: 14px;
+    font-size: 13px;
     text-transform: uppercase;
+    letter-spacing: 2px;
+    color: white;
 }
 
 /* NEW YEAR MESSAGE */
 
 #newYearMessage {
     display: none;
-    font-size: clamp(35px, 8vw, 90px);
-    font-weight: bold;
-    color: #ffd700;
-    text-shadow: 0 0 15px #ff9800, 0 0 30px #ff5722;
-    animation: celebration 1.5s infinite alternate;
-    line-height: 1.3;
+    max-width: 1000px;
+    animation: newYearEntrance 1.5s ease-out;
 }
 
-@keyframes celebration {
+#newYearMessage .happy {
+    font-size: clamp(35px, 8vw, 100px);
+    font-weight: 900;
+    line-height: 1.15;
+    background: linear-gradient(
+        90deg,
+        #fff,
+        #ffd700,
+        #ffb6ec,
+        #fff,
+        #ffd700
+    );
+    background-size: 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: goldShine 4s linear infinite;
+    filter: drop-shadow(0 0 15px rgba(255,215,0,.7));
+}
+
+#newYearMessage .subtitle {
+    font-size: clamp(17px, 3vw, 28px);
+    color: #fff;
+    margin-top: 25px;
+    line-height: 1.6;
+    text-shadow: 0 0 15px #ffb700;
+}
+
+#newYearMessage .year {
+    font-size: clamp(80px, 17vw, 180px);
+    font-weight: 900;
+    background: linear-gradient(
+        180deg,
+        #fff9d8,
+        #ffd700,
+        #ff9800
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 25px #ff9800);
+    animation: yearPulse 2s infinite alternate;
+}
+
+@keyframes newYearEntrance {
     from {
-        transform: scale(1);
+        opacity: 0;
+        transform: scale(.5);
     }
     to {
-        transform: scale(1.08);
+        opacity: 1;
+        transform: scale(1);
     }
 }
 
-/* SETTINGS BUTTON */
+@keyframes yearPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+/* SETTINGS */
 
 .settings-button {
     position: fixed;
     top: 15px;
     right: 15px;
-    z-index: 10;
-    padding: 10px 15px;
-    border: none;
+    z-index: 20;
+    padding: 11px 16px;
+    border: 1px solid #ffd700;
     border-radius: 8px;
-    background: white;
-    color: black;
+    background: #21103c;
+    color: #ffd700;
     cursor: pointer;
+    font-weight: bold;
 }
-
-/* SETTINGS PANEL */
 
 .settings {
     position: fixed;
@@ -169,10 +366,10 @@ h1 {
     max-height: 85vh;
     overflow-y: auto;
     padding: 20px;
-    background: rgba(0,0,0,0.92);
-    border: 1px solid #555;
+    background: rgba(10,0,30,.96);
+    border: 1px solid #ffd700;
     border-radius: 12px;
-    z-index: 20;
+    z-index: 30;
     display: none;
 }
 
@@ -182,6 +379,7 @@ h1 {
 
 .settings h3 {
     margin-bottom: 15px;
+    color: #ffd700;
 }
 
 .settings label {
@@ -203,8 +401,8 @@ h1 {
     border-radius: 5px;
     cursor: pointer;
     width: 100%;
-    background: #ffd700;
-    color: black;
+    background: linear-gradient(90deg,#ffd700,#ff9800);
+    color: #180b25;
     font-weight: bold;
 }
 
@@ -214,7 +412,7 @@ h1 {
     color: #ddd;
 }
 
-/* YOUTUBE PLAYER */
+/* YOUTUBE */
 
 #youtubeContainer {
     display: none;
@@ -222,9 +420,10 @@ h1 {
     bottom: 35px;
     left: 15px;
     width: min(350px, calc(100% - 30px));
-    z-index: 5;
-    background: rgba(0,0,0,.8);
+    z-index: 10;
+    background: rgba(0,0,0,.85);
     padding: 8px;
+    border: 1px solid #ffd700;
     border-radius: 10px;
 }
 
@@ -239,15 +438,15 @@ h1 {
     border: 0;
 }
 
-/* VERSION NUMBER */
+/* VERSION */
 
 .version-number {
     position: fixed;
     bottom: 10px;
     right: 15px;
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.7);
-    z-index: 100;
+    color: rgba(255,255,255,.8);
+    z-index: 15;
     letter-spacing: 1px;
     text-shadow: 1px 1px 4px #000;
 }
@@ -255,7 +454,6 @@ h1 {
 /* MOBILE */
 
 @media(max-width: 600px) {
-
     .time-box {
         min-width: 75px;
         padding: 12px;
@@ -265,10 +463,19 @@ h1 {
         font-size: 28px;
     }
 
+    .top-label {
+        letter-spacing: 4px;
+    }
+
+    .year-decoration {
+        letter-spacing: 3px;
+    }
+
     #youtubeContainer {
         width: 220px;
     }
 }
+
 </style>
 </head>
 
@@ -282,66 +489,59 @@ h1 {
 
 <div class="overlay"></div>
 
+<!-- FIREWORKS -->
+
+<canvas id="fireworksCanvas"></canvas>
+
+<!-- CONFETTI -->
+
+<div id="confettiContainer"></div>
+
+<!-- BALLOONS -->
+
+<div id="balloonContainer"></div>
+
 <!-- SETTINGS BUTTON -->
 
 <button class="settings-button" onclick="toggleSettings()">
-    ⚙ Settings
+    ⚙ SETTINGS
 </button>
 
 <!-- SETTINGS PANEL -->
 
 <div class="settings" id="settingsPanel">
 
-    <h3>Customize Your New Year</h3>
+    <h3>🎉 New Year Settings</h3>
 
     <label>Title</label>
-    <input
-        type="text"
-        id="titleInput"
-        value="Panugaling Family 2027"
-    >
+    <input type="text" id="titleInput"
+        value="Panugaling Family">
 
-    <button onclick="updateTitle()">
-        Update Title
-    </button>
+    <button onclick="updateTitle()">Update Title</button>
 
     <label>Caption</label>
-    <input
-        type="text"
-        id="captionInput"
-        value="Celebrating another year of love, happiness and blessings!"
-    >
+    <input type="text" id="captionInput"
+        value="Celebrating another year of love, happiness and blessings!">
 
-    <button onclick="updateCaption()">
-        Update Caption
-    </button>
+    <button onclick="updateCaption()">Update Caption</button>
 
     <label>Upload Family Photos</label>
-    <input
-        type="file"
-        id="imageUpload"
-        accept="image/*"
-        multiple
-    >
+    <input type="file" id="imageUpload"
+        accept="image/*" multiple>
 
     <button onclick="startSlideshow()">
         Start Photo Slideshow
     </button>
 
     <label>YouTube Video or Playlist Link</label>
-    <input
-        type="text"
-        id="youtubeInput"
-        placeholder="Paste YouTube link"
-    >
+    <input type="text" id="youtubeInput"
+        placeholder="Paste YouTube link">
 
     <button onclick="loadYouTube()">
         Load YouTube
     </button>
 
-    <button onclick="toggleSettings()">
-        Close Settings
-    </button>
+    <button onclick="toggleSettings()">Close Settings</button>
 
     <div id="uploadStatus"></div>
 
@@ -351,9 +551,17 @@ h1 {
 
 <div class="container">
 
+    <div class="top-label">
+        ✨ A NEW BEGINNING ✨
+    </div>
+
     <h1 id="mainTitle">
-        Panugaling Family 2027
+        PANUGALING FAMILY
     </h1>
+
+    <div class="year-decoration">
+        2027
+    </div>
 
     <p id="caption">
         Celebrating another year of love, happiness and blessings!
@@ -385,10 +593,27 @@ h1 {
 
     </div>
 
-    <!-- NEW YEAR MESSAGE -->
+    <!-- NEW YEAR CELEBRATION -->
 
     <div id="newYearMessage">
-        🎉 HAPPY NEW YEAR 2027! 🎆
+
+        <div class="happy">
+            🎉 HAPPY<br>NEW YEAR!
+        </div>
+
+        <div class="year">
+            2027
+        </div>
+
+        <div class="subtitle">
+            ❤️ Wishing everyone a year filled with love,
+            happiness, good health and endless blessings! ❤️
+        </div>
+
+        <div class="subtitle">
+            🥂 Cheers to new beginnings and beautiful memories!
+        </div>
+
     </div>
 
 </div>
@@ -407,49 +632,53 @@ h1 {
 
 </div>
 
-<!-- VERSION NUMBER -->
+<!-- VERSION -->
 
 <div class="version-number">
-    Version 1.1.0
+    Version 1.2.0
 </div>
 
 
 <script>
 
 // ======================================
-// COUNTDOWN TIMER - PHILIPPINE TIME
+// COUNTDOWN - PHILIPPINE TIME
 // ======================================
 
-const targetDate = new Date(
-    "2027-01-01T00:00:00+08:00"
-).getTime();
+const targetDate =
+    new Date("2027-01-01T00:00:00+08:00").getTime();
 
 let countdownInterval;
+let celebrationStarted = false;
 
 function updateCountdown() {
 
-    const now = Date.now();
-    const distance = targetDate - now;
+    const distance = targetDate - Date.now();
 
-    // NEW YEAR HAS ARRIVED
     if (distance <= 0) {
 
         clearInterval(countdownInterval);
 
         document.getElementById("countdown").style.display = "none";
 
+        document.querySelector(".year-decoration").style.display = "none";
+
         document.getElementById("newYearMessage").style.display = "block";
 
-        document.getElementById("caption").textContent =
-            "Wishing everyone a blessed, happy and prosperous 2027! ❤️";
+        document.getElementById("caption").style.display = "none";
+
+        document.querySelector(".top-label").style.display = "none";
 
         document.getElementById("mainTitle").textContent =
-            "Welcome, 2027!";
+            "PANUGALING FAMILY";
+
+        if (!celebrationStarted) {
+            celebrationStarted = true;
+            startFullCelebration();
+        }
 
         return;
     }
-
-    // CALCULATE REMAINING TIME
 
     const days = Math.floor(
         distance / (1000 * 60 * 60 * 24)
@@ -467,8 +696,6 @@ function updateCountdown() {
         (distance / 1000) % 60
     );
 
-    // DISPLAY COUNTDOWN
-
     document.getElementById("days").textContent = days;
     document.getElementById("hours").textContent = hours;
     document.getElementById("minutes").textContent = minutes;
@@ -482,7 +709,7 @@ countdownInterval = setInterval(updateCountdown, 1000);
 
 
 // ======================================
-// SETTINGS PANEL
+// SETTINGS
 // ======================================
 
 function toggleSettings() {
@@ -492,29 +719,16 @@ function toggleSettings() {
 
 }
 
-
-// ======================================
-// EDIT TITLE
-// ======================================
-
 function updateTitle() {
 
     const title = document.getElementById("titleInput")
         .value.trim();
 
     if (title) {
-
-        document.getElementById("mainTitle")
-            .textContent = title;
-
+        document.getElementById("mainTitle").textContent = title;
     }
 
 }
-
-
-// ======================================
-// EDIT CAPTION
-// ======================================
 
 function updateCaption() {
 
@@ -522,11 +736,321 @@ function updateCaption() {
         .value.trim();
 
     if (caption) {
+        document.getElementById("caption").textContent = caption;
+    }
 
-        document.getElementById("caption")
-            .textContent = caption;
+}
+
+
+// ======================================
+// CONFETTI GENERATOR
+// ======================================
+
+const confettiContainer =
+    document.getElementById("confettiContainer");
+
+const confettiColors = [
+    "#ff0055",
+    "#ffd700",
+    "#00e5ff",
+    "#ff69b4",
+    "#ffffff",
+    "#a855f7",
+    "#00ff99",
+    "#ff9800"
+];
+
+function createConfetti(amount) {
+
+    for (let i = 0; i < amount; i++) {
+
+        const confetti = document.createElement("div");
+
+        confetti.className = "confetti";
+
+        confetti.style.left = Math.random() * 100 + "%";
+
+        confetti.style.backgroundColor =
+            confettiColors[
+                Math.floor(Math.random() * confettiColors.length)
+            ];
+
+        confetti.style.animationDuration =
+            (Math.random() * 5 + 4) + "s";
+
+        confetti.style.animationDelay =
+            (Math.random() * 8) + "s";
+
+        confetti.style.width =
+            (Math.random() * 8 + 5) + "px";
+
+        confetti.style.height =
+            (Math.random() * 12 + 8) + "px";
+
+        confettiContainer.appendChild(confetti);
 
     }
+
+}
+
+createConfetti(100);
+
+
+// ======================================
+// BALLOON GENERATOR
+// ======================================
+
+const balloonContainer =
+    document.getElementById("balloonContainer");
+
+const balloonColors = [
+    "#ff0055",
+    "#ffd700",
+    "#00bfff",
+    "#a855f7",
+    "#ff69b4",
+    "#00cc99"
+];
+
+function createBalloons(amount) {
+
+    for (let i = 0; i < amount; i++) {
+
+        const balloon = document.createElement("div");
+
+        balloon.className = "balloon";
+
+        balloon.style.left = Math.random() * 100 + "%";
+
+        balloon.style.backgroundColor =
+            balloonColors[
+                Math.floor(Math.random() * balloonColors.length)
+            ];
+
+        balloon.style.animationDuration =
+            (Math.random() * 12 + 12) + "s";
+
+        balloon.style.animationDelay =
+            (Math.random() * 15) + "s";
+
+        balloonContainer.appendChild(balloon);
+
+    }
+
+}
+
+createBalloons(15);
+
+
+// ======================================
+// FIREWORKS ENGINE
+// ======================================
+
+const canvas = document.getElementById("fireworksCanvas");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let fireworks = [];
+let lastFirework = 0;
+let fullCelebration = false;
+
+function resizeCanvas() {
+
+    canvas.width = window.innerWidth *
+        Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.height = window.innerHeight *
+        Math.min(window.devicePixelRatio || 1, 2);
+
+    ctx.setTransform(
+        Math.min(window.devicePixelRatio || 1, 2),
+        0, 0,
+        Math.min(window.devicePixelRatio || 1, 2),
+        0, 0
+    );
+
+}
+
+resizeCanvas();
+
+window.addEventListener("resize", resizeCanvas);
+
+
+class Firework {
+
+    constructor() {
+
+        this.x = Math.random() * window.innerWidth;
+
+        this.y = window.innerHeight;
+
+        this.targetY =
+            Math.random() * window.innerHeight * 0.45 + 50;
+
+        this.speed = Math.random() * 3 + 5;
+
+        this.color =
+            confettiColors[
+                Math.floor(Math.random() * confettiColors.length)
+            ];
+
+        this.exploded = false;
+
+    }
+
+    update() {
+
+        this.y -= this.speed;
+
+        if (this.y <= this.targetY) {
+
+            this.explode();
+
+        }
+
+    }
+
+    explode() {
+
+        this.exploded = true;
+
+        const count = fullCelebration ? 100 : 65;
+
+        for (let i = 0; i < count; i++) {
+
+            const angle =
+                Math.PI * 2 * (i / count);
+
+            const speed =
+                Math.random() * 5 + 1;
+
+            particles.push({
+
+                x: this.x,
+                y: this.y,
+
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+
+                alpha: 1,
+
+                color: this.color,
+
+                size: Math.random() * 3 + 1
+
+            });
+
+        }
+
+    }
+
+}
+
+
+function animateFireworks(timestamp) {
+
+    ctx.clearRect(
+        0,
+        0,
+        window.innerWidth,
+        window.innerHeight
+    );
+
+    const interval = fullCelebration ? 350 : 1400;
+
+    if (timestamp - lastFirework > interval) {
+
+        fireworks.push(new Firework());
+
+        if (fullCelebration && Math.random() > .4) {
+            fireworks.push(new Firework());
+        }
+
+        lastFirework = timestamp;
+
+    }
+
+    fireworks.forEach((firework, index) => {
+
+        firework.update();
+
+        if (firework.exploded) {
+            fireworks.splice(index, 1);
+        } else {
+
+            ctx.beginPath();
+
+            ctx.arc(
+                firework.x,
+                firework.y,
+                3,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fillStyle = firework.color;
+
+            ctx.fill();
+
+        }
+
+    });
+
+    particles.forEach((particle, index) => {
+
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+
+        particle.vy += 0.035;
+
+        particle.vx *= 0.99;
+
+        particle.alpha -= 0.012;
+
+        ctx.globalAlpha = Math.max(0, particle.alpha);
+
+        ctx.beginPath();
+
+        ctx.arc(
+            particle.x,
+            particle.y,
+            particle.size,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle = particle.color;
+
+        ctx.fill();
+
+        if (particle.alpha <= 0) {
+            particles.splice(index, 1);
+        }
+
+    });
+
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(animateFireworks);
+
+}
+
+requestAnimationFrame(animateFireworks);
+
+
+// ======================================
+// FULL CELEBRATION
+// ======================================
+
+function startFullCelebration() {
+
+    fullCelebration = true;
+
+    // Add more confetti
+    createConfetti(150);
+
+    // Add more balloons
+    createBalloons(20);
 
 }
 
@@ -542,8 +1066,6 @@ let slideshowTimer = null;
 
 document.getElementById("imageUpload")
 .addEventListener("change", function(event) {
-
-    // RELEASE OLD IMAGE URLS
 
     uploadedImages.forEach(url => {
         URL.revokeObjectURL(url);
@@ -562,7 +1084,7 @@ document.getElementById("imageUpload")
 
 
 // ======================================
-// PHOTO SLIDESHOW - SLIDE UP
+// PHOTO SLIDESHOW
 // ======================================
 
 function showMemory(imageURL) {
@@ -577,8 +1099,6 @@ function showMemory(imageURL) {
     document.getElementById("memoryTrack")
         .appendChild(newSlide);
 
-    // FIRST IMAGE APPEARS IMMEDIATELY
-
     if (!activeSlide) {
 
         newSlide.classList.add("active");
@@ -589,17 +1109,11 @@ function showMemory(imageURL) {
 
     }
 
-    // NEXT PHOTO SLIDES UP
-
     newSlide.getBoundingClientRect();
 
     requestAnimationFrame(() => {
-
         newSlide.classList.add("active");
-
     });
-
-    // PREVIOUS PHOTO MOVES UP
 
     const oldSlide = activeSlide;
 
@@ -607,19 +1121,13 @@ function showMemory(imageURL) {
     oldSlide.classList.add("exit");
 
     setTimeout(() => {
-
         oldSlide.remove();
-
     }, 3100);
 
     activeSlide = newSlide;
 
 }
 
-
-// ======================================
-// START PHOTO SLIDESHOW
-// ======================================
 
 function startSlideshow() {
 
@@ -635,20 +1143,14 @@ function startSlideshow() {
 
     slideshowIndex = 0;
 
-    // SHOW FIRST PHOTO
-
     showMemory(uploadedImages[slideshowIndex]);
 
     slideshowIndex++;
 
-    // CHANGE PHOTO EVERY 5 SECONDS
-
     slideshowTimer = setInterval(() => {
 
         if (slideshowIndex >= uploadedImages.length) {
-
             slideshowIndex = 0;
-
         }
 
         showMemory(uploadedImages[slideshowIndex]);
@@ -686,7 +1188,6 @@ function loadYouTube() {
     try {
 
         const url = new URL(input);
-
         const host = url.hostname.toLowerCase();
 
         const validHost =
@@ -695,9 +1196,7 @@ function loadYouTube() {
             host === "youtu.be";
 
         if (!validHost) {
-
             throw new Error("Invalid YouTube URL");
-
         }
 
         playlistId = url.searchParams.get("list") || "";
@@ -717,9 +1216,7 @@ function loadYouTube() {
                 .filter(Boolean);
 
             if (["embed", "shorts", "live"].includes(parts[0])) {
-
                 videoId = parts[1] || "";
-
             }
 
         }
@@ -773,20 +1270,15 @@ function loadYouTube() {
             "?autoplay=0&rel=0";
 
         if (playlistId) {
-
-            embedURL += "&list=" +
-                encodeURIComponent(playlistId);
-
+            embedURL += "&list=" + encodeURIComponent(playlistId);
         }
 
     }
 
-    const player = document.getElementById("youtubePlayer");
-
     document.getElementById("youtubeContainer")
         .classList.add("show");
 
-    player.src = embedURL;
+    document.getElementById("youtubePlayer").src = embedURL;
 
     document.getElementById("uploadStatus").textContent =
         "YouTube video or playlist loaded. Press Play!";
